@@ -87,16 +87,18 @@ Highlight the differences in scaling behavior between serverless and traditional
 Traditional vs. Serverless 
 
 
-Feature	Traditional Architecture	Serverless Architecture
-Web Tier	EC2 Web Servers	S3 + CloudFront
-Application Tier	EC2 Application Servers	AWS Lambda
-Traffic Distribution	Elastic Load Balancer	API Gateway
-Database	Amazon RDS	DynamoDB
-Scaling Method	Auto Scaling Groups	Automatic Service Scaling
-Infrastructure Management	Moderate to High	Minimal
-Cost During Low Usage	Pay for running servers	Pay only when used
-Fault Tolerance	Requires configuration	Built into AWS services
-Maintenance Effort	Higher	Lower
+| Feature | Traditional Architecture | Serverless Architecture |
+| :--- | :--- | :--- |
+| **Web Tier** | EC2 Web Servers | S3 + CloudFront |
+| **Application Tier** | EC2 Application Servers | AWS Lambda |
+| **Traffic Distribution** | Elastic Load Balancer | API Gateway |
+| **Database** | Amazon RDS | DynamoDB |
+| **Scaling Method** | Auto Scaling Groups | Automatic Service Scaling |
+| **Infrastructure Management** | Moderate to High | Minimal |
+| **Cost During Low Usage** | Pay for running servers | Pay only when used |
+| **Fault Tolerance** | Requires configuration | Built into AWS services |
+| **Maintenance Effort** | Higher | Lower |
+
 
 
 Benefits:
@@ -122,32 +124,40 @@ The Bohemia and Beyond webpage was designed using two different platform types.
 
 
 Performance Under Varying Load Conditions
-Factor	Traditional Architecture	Serverless Architecture
-Low Traffic	Servers remain running even when utilization is low, resulting in unused capacity.	Resources are consumed only when requests occur, making them highly efficient during idle periods.
-Moderate Traffic	Auto Scaling Groups automatically add EC2 instances as demand grows, helping maintain consistent performance.	Automatically scales with incoming requests without requiring infrastructure changes.
-High Traffic	Performance depends on scaling and database capacity, with additional EC2 instances added as needed.	AWS services automatically scale with demand, handling traffic spikes without manual intervention.
-Traffic Spikes	Scaling may require several minutes for new EC2 instances to launch and become healthy.	Scales almost immediately to demand, though Lambda cold starts may introduce slight latency for infrequently used functions.
-Database Performance	Amazon RDS supports complex database workloads and can be scaled up as demand increases.	DynamoDB automatically scales to handle growing traffic but is less suited for complex relational data.
+
+| Factor | Traditional Architecture | Serverless Architecture |
+| :--- | :--- | :--- |
+| **Low Traffic** | Servers remain running even when utilization is low, resulting in unused capacity. | Resources are consumed only when requests occur, making them highly efficient during idle periods. |
+| **Moderate Traffic** | Auto Scaling Groups automatically add EC2 instances as demand grows, helping maintain consistent performance. | Automatically scales with incoming requests without requiring infrastructure changes. |
+| **High Traffic** | Performance depends on scaling and database capacity, with additional EC2 instances added as needed. | AWS services automatically scale with demand, handling traffic spikes without manual intervention. |
+| **Traffic Spikes** | Scaling may require several minutes for new EC2 instances to launch and become healthy. | Scales almost immediately to demand, though Lambda cold starts may introduce slight latency for infrequently used functions. |
+| **Database Performance** | Amazon RDS supports complex database workloads and can be scaled up as demand increases. | DynamoDB automatically scales to handle growing traffic but is less suited for complex relational data. |
+
 
 
 Cost Efficiency at Scale
-Cost Factor	Traditional Architecture	Serverless Architecture
-Compute Costs	Continuous charges for EC2 instances regardless of utilization.	Pay-per-execution pricing for Lambda functions.
-Infrastructure Costs	Costs include servers, load balancers, storage, monitoring, and database services.	Costs are driven primarily by requests, execution time, storage, and data transfer.
-Low Utilization Workloads	Higher costs because servers remain active.	Very cost-effective because services are only billed when used.
-Steady Predictable Workloads	Often becomes more economical at extremely large scale due to reserved capacity options.	Can become more expensive with continuously high traffic.
-Scaling Costs	Additional EC2 instances increase operating costs.	Costs increase linearly with usage and require little operational effort.
+
+| Cost Factor | Traditional Architecture | Serverless Architecture |
+| :--- | :--- | :--- |
+| **Compute Costs** | Continuous charges for EC2 instances regardless of utilization. | Pay-per-execution pricing for Lambda functions. |
+| **Infrastructure Costs** | Costs include servers, load balancers, storage, monitoring, and database services. | Costs are driven primarily by requests, execution time, storage, and data transfer. |
+| **Low Utilization Workloads** | Higher costs because servers remain active. | Very cost-effective because services are only billed when used. |
+| **Steady Predictable Workloads** | Often becomes more economical at extremely large scale due to reserved capacity options. | Can become more expensive with continuously high traffic. |
+| **Scaling Costs** | Additional EC2 instances increase operating costs. | Costs increase linearly with usage and require little operational effort. |
+
 
 
 Development, Deployment, and Maintenance Implications
 
 
-Area	Traditional Architecture	Serverless Architecture
-Development	Familiar architecture with broad framework support.	Requires event-driven application design.
-Deployment	Multiple applications and web servers must be updated and maintained.	Individual Lambda functions can be deployed independently.
-Infrastructure Management	Requires regular updates, maintenance, and capacity planning.	AWS manages operating systems, scaling, and infrastructure.
-Monitoring	Centralized around servers and applications.	Monitoring spans multiple managed services and can be more distributed.
-Maintenance Effort	High due to server administration requirements.	Low because most infrastructure management is handled by AWS.
+
+| Area | Traditional Architecture | Serverless Architecture |
+| :--- | :--- | :--- |
+| **Development** | Familiar architecture with broad framework support. | Requires event-driven application design. |
+| **Deployment** | Multiple applications and web servers must be updated and maintained. | Individual Lambda functions can be deployed independently. |
+| **Infrastructure Management** | Requires regular updates, maintenance, and capacity planning. | AWS manages operating systems, scaling, and infrastructure. |
+| **Monitoring** | Centralized around servers and applications. | Monitoring spans multiple managed services and can be more distributed. |
+| **Maintenance Effort** | High due to server administration requirements. | Low because most infrastructure management is handled by AWS. |
 
 
 The traditional approach offers more control, while serverless reduces maintenance and simplifies deployment.
